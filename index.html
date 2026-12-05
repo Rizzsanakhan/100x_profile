@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rizwan Sanakhan | AI Knowledge for Public Infrastructure</title>
+<meta name="description" content="Rizwan Sanakhan, serving Assistant Engineer in Karnataka’s Water Resources Department, is building an AI knowledge layer for public infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--fg:#13202e;--muted:#5d6978;--border:#dcdad1;--sec:#eeeadf;--primary:#1c4f9c;
+--hero:#08131f;--hfg:#f1f4f8;--hmuted:#a3b2c4;--hline:#2f4560;--signal:#d4af6a;--sfg:#1b1403;
+--head:Fraunces,"Iowan Old Style",Georgia,"Times New Roman",serif;--ignore:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:3rem}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body);-webkit-text-size-adjust:100%}
+.w{max-width:80rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+@media(min-width:40rem){.w{padding-left:2rem;padding-right:2rem}}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(2rem,6vw,3rem)}
+p{margin:0}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em}
+.eyebrow{margin-bottom:1.25rem;color:var(--muted)}
+.ico{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sm{width:1rem;height:1rem}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.25rem;border-radius:2px;font:500 .95rem/1 var(--body);text-decoration:none;border:1px solid transparent}
+.btn.sig{height:3rem;background:var(--signal);color:var(--sfg)}.btn.sig:hover{background:#f7c86d}
+.btn.out{min-height:40px;padding:0 1rem;font-size:.875rem;border-color:#47607d;color:var(--hfg)}.btn.out:hover{background:#ffffff1a}
+
+/* hero + grid */
+.grid{background-image:linear-gradient(#ffffff0f 1px,transparent 1px),linear-gradient(90deg,#ffffff0f 1px,transparent 1px);background-size:44px 44px}
+.hero{position:relative;overflow:hidden;background-color:var(--hero);color:var(--hfg);min-height:44rem}
+.hero .grid,.hero .lines{position:absolute;inset:0}
+.hero .lines{width:100%;height:100%;opacity:.55}
+.hero-in{position:relative;display:flex;flex-direction:column;min-height:44rem;padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid #2f456080}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.rs{display:grid;place-items:center;width:2.5rem;height:2.5rem;border:1px solid #47607d;background:#ffffff0d;font:600 .75rem var(--mono);color:var(--signal)}
+.brand b{display:block;font-size:.9rem;font-weight:600}
+.brand small{display:block;margin-top:.15rem;font:400 .625rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--hmuted)}
+nav{display:none;gap:2rem}
+nav a{font-size:.875rem;color:var(--hmuted);text-decoration:none}nav a:hover{color:var(--hfg)}
+@media(min-width:48rem){nav{display:flex}}
+@media(max-width:30rem){.brand small{display:none}}
+.hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:5rem;padding-bottom:2.5rem}
+.kick{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;color:var(--signal);flex-wrap:wrap}
+.kick i{display:block;width:2rem;height:1px;background:var(--signal)}
+.hero h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:600;line-height:1.08;max-width:56rem}
+.hero .lead{margin-top:1.75rem;max-width:42rem;font-size:1.0625rem;line-height:1.75;color:var(--hmuted)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:2.25rem}
+.down{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .5rem;font-size:.875rem;font-weight:500;text-decoration:none}.down:hover{color:var(--signal)}
+.facts{display:grid;gap:1.25rem;margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid #2f456090}
+.facts b{display:block;font:600 1.5rem var(--head);color:var(--hfg)}
+.facts span{color:var(--hmuted);font-size:.85rem}
+@media(min-width:40rem){.facts{grid-template-columns:repeat(3,1fr)}}
+.rise{opacity:0;transform:translateY(12px);animation:rise .8s ease-out forwards}
+.rise.d2{animation-delay:.15s}.rise.d3{animation-delay:.3s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* hero video hook */
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.vid.on{opacity:.7}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,43,.93) 0%,rgba(10,26,43,.62) 55%,rgba(10,26,43,.3) 100%),linear-gradient(0deg,rgba(10,26,43,.9),transparent 45%)}
+.vbar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:3rem;padding-top:1.25rem;border-top:1px solid #2f456090}
+.vbar .mono{color:var(--signal)}.vbar .st{margin-top:.25rem;font-size:.85rem;color:var(--hmuted);max-width:34rem}
+.vbtns{display:flex;flex-wrap:wrap;gap:.75rem}
+.vbtns button{background:transparent;cursor:pointer;font-family:var(--body)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vbar+.facts{margin-top:1.25rem}
+
+/* sections */
+.pad{padding-top:5rem;padding-bottom:5rem}@media(min-width:48rem){.pad{padding-top:7rem;padding-bottom:7rem}}
+#thesis{border-bottom:1px solid var(--border)}
+.two{display:grid;gap:3rem}@media(min-width:64rem){.two{grid-template-columns:.85fr 1.15fr;gap:5rem}}
+.lede{margin-top:1.5rem;max-width:32rem;color:var(--muted);line-height:1.75}
+.rows{border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.row{display:grid;gap:.75rem;padding:1.25rem 0;border-top:1px solid var(--border)}.row:first-child{border-top:0}
+@media(min-width:40rem){.row{grid-template-columns:3rem 1fr;gap:1.25rem}}
+.row .ico{color:var(--primary);margin-top:.25rem}
+.row h3{font:600 1rem var(--body);letter-spacing:0}
+.row p{margin-top:.5rem;font-size:.875rem;line-height:1.7;color:var(--muted)}
+@media(min-width:64rem){.rhs{padding-top:3rem}}
+.vision{margin-top:2rem;border-left:2px solid var(--signal);padding-left:1.25rem}
+@media(min-width:40rem){.vision{padding-left:1.75rem}}
+.vision h3{margin-top:.75rem;font-size:1.5rem;line-height:1.3}
+.vision p.t{margin-top:1rem;max-width:42rem;font-size:.875rem;line-height:1.7;color:var(--muted)}
+
+#record{background:var(--sec)}
+.rec-top{display:flex;flex-direction:column;gap:1.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+@media(min-width:48rem){.rec-top{flex-direction:row;justify-content:space-between;align-items:flex-end}}
+.rec-top .r{max-width:28rem;font-size:.875rem;line-height:1.7;color:var(--muted)}
+.rec-grid{display:grid;gap:3rem;margin-top:2rem}@media(min-width:64rem){.rec-grid{grid-template-columns:minmax(0,1fr) 20rem;gap:4rem}}
+.career{list-style:none;margin:0;padding:0}
+.career li{display:grid;gap:.9rem;padding:1.5rem 0;border-top:1px solid var(--border)}.career li:first-child{border-top:0}
+@media(min-width:48rem){.career li{grid-template-columns:9rem minmax(0,1fr) 10rem;gap:1.5rem}}
+.career .per{font:400 .75rem var(--mono);color:var(--muted)}
+.career h3{display:inline;font:600 1.125rem var(--body);letter-spacing:0}
+.career .role{margin-left:.6rem;font-size:.875rem;color:var(--muted)}
+.career p.d{margin-top:.5rem;max-width:42rem;font-size:.875rem;line-height:1.7;color:var(--muted)}
+.career .mk{font:400 .625rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--primary)}
+@media(min-width:48rem){.career .mk{text-align:right;padding-top:.25rem}}
+.edu{border-top:1px solid var(--border);padding-top:1.5rem}
+@media(min-width:64rem){.edu{border-top:0;border-left:1px solid var(--border);padding:0 0 0 2rem}}
+.edu .b{padding-bottom:1.25rem;border-bottom:1px solid var(--border)}.edu .b+.b{border:0;padding:1.25rem 0 0}
+.edu strong{display:block;font-size:1.125rem;font-weight:600}
+.edu p{margin-top:.25rem;font-size:.875rem;color:var(--muted);line-height:1.6}
+.edu .m{margin-top:.75rem;font:400 .75rem var(--mono);color:var(--muted)}
+
+#advantage{border-top:1px solid var(--border)}
+.adv-h{max-width:48rem}.adv-h p.l{margin-top:1.25rem;max-width:42rem;color:var(--muted);line-height:1.75}
+.cards{display:grid;gap:1rem;margin-top:3rem}@media(min-width:48rem){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--border);background:var(--bg);padding:1.5rem;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--primary);transform:translateY(-3px)}
+@media(min-width:40rem){.card{padding:1.75rem}}
+.card .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}.card .top .ico{color:var(--primary)}
+.card .top span{font:400 .75rem var(--mono)}
+.card h3{margin-top:2.5rem;font:600 1.25rem var(--head)}
+.card p{margin-top:.75rem;font-size:.875rem;line-height:1.7;color:var(--muted)}
+
+footer{position:relative;overflow:hidden;background-color:var(--hero);color:var(--hfg)}
+.fin{display:grid;gap:2.5rem;padding-top:4rem;padding-bottom:4rem}
+@media(min-width:48rem){.fin{grid-template-columns:1fr auto;align-items:end;padding-top:5rem;padding-bottom:5rem}}
+footer .eyebrow{color:var(--signal)}
+footer h2{max-width:40rem}
+.mailln{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin-top:1.5rem;font-size:.875rem;color:var(--hmuted);text-decoration:underline;text-decoration-color:var(--hline);text-underline-offset:4px;word-break:break-all}
+.mailln:hover{color:var(--hfg)}
+.base{border-top:1px solid #2f456080;color:var(--hmuted)}
+.base .w{display:flex;flex-direction:column;gap:.5rem;padding-top:1.25rem;padding-bottom:1.25rem;font:400 .625rem var(--mono);text-transform:uppercase;letter-spacing:.1em}
+@media(min-width:40rem){.base .w{flex-direction:row;justify-content:space-between}}
+
+
+[hidden]{display:none!important}
+
+/* v2: pitch upgrade */
+.bp{background-color:var(--hero);background-image:radial-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(rgba(212,175,106,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,106,.045) 1px,transparent 1px);background-size:22px 22px,110px 110px,110px 110px}
+.dk{color:var(--hfg)}.dk .adv-h p.l{color:var(--hmuted)}.dk .eyebrow{color:var(--hmuted)}.dk .eyebrow.gold{color:var(--signal)}
+.pulse{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#5fd38d;margin-right:.6rem;box-shadow:0 0 0 0 #5fd38d99;animation:pl 2.2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 .6rem #5fd38d00}100%{box-shadow:0 0 0 0 #5fd38d00}}
+.lg{display:none}@media(min-width:40rem){.lg{display:inline}}
+.sticky{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,19,31,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #d4af6a33;padding-top:env(safe-area-inset-top,0px);visibility:hidden;transform:translateY(-100%);transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s}
+.sticky.show{visibility:visible;transform:none;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.sin{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:3.5rem}
+.sname{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--hfg);font-size:.9rem}.sname .rs{width:2rem;height:2rem;font-size:.65rem}
+.sticky nav{gap:1.75rem}.sticky nav a{color:var(--hmuted)}
+.btn.sm2{height:2.5rem;padding:0 1.2rem;font-size:.85rem}
+@media(max-width:30rem){.sname b{display:none}}
+.stats{border-top:1px solid #d4af6a33;border-bottom:1px solid #2f456080;color:var(--hfg)}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr)}
+.stat{padding:1.6rem 1rem 1.6rem 1.25rem;border-left:1px solid #ffffff1c;border-top:1px solid #ffffff12}
+.stat:nth-child(-n+2){border-top:0}.stat:nth-child(odd){border-left:0;padding-left:0}
+.stat b{display:block;font:500 clamp(1.05rem,3.6vw,1.65rem)/1.2 var(--mono);letter-spacing:-.02em;color:#fff}
+.stat span{display:block;margin-top:.45rem;font-size:.8rem;color:var(--hmuted);line-height:1.4}
+@media(min-width:48rem){.sgrid{grid-template-columns:repeat(4,1fr)}.stat{border-top:0!important;padding:2rem 1.5rem}.stat:nth-child(odd){border-left:1px solid #ffffff1c;padding-left:1.5rem}.stat:first-child{border-left:0;padding-left:0}}
+.seg{display:inline-flex;margin:2.25rem 0 1.5rem;padding:.3rem;border:1px solid var(--border);border-radius:999px;background:#fbf9f4}
+.seg button{border:0;background:transparent;cursor:pointer;font:500 .9rem var(--body);color:var(--muted);padding:.65rem 1.25rem;border-radius:999px;min-height:44px;transition:background .25s,color .25s}
+.seg button[aria-selected="true"]{background:var(--hero);color:#fff}
+.panel{border:1px solid var(--border);border-radius:6px;padding:1.5rem;background:#fbf9f4;animation:up .5s ease both}
+.panel.good{background:var(--hero);color:var(--hfg);border-color:#d4af6a66}.panel.good .psub{color:#fff}.panel.good .tile p{color:var(--hmuted)}
+.ptitle{color:var(--muted)}.panel.good .ptitle{color:var(--signal)}
+.psub{margin:.5rem 0 1.25rem;font:400 1.4rem/1.3 var(--head);color:var(--fg)}
+.tiles{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+@media(min-width:48rem){.panel{padding:2rem}.tiles{grid-template-columns:repeat(3,1fr);gap:1rem}}
+.tile{display:flex;gap:.9rem;padding:1.1rem;border:1px solid var(--border);border-radius:4px;transition:transform .3s,border-color .3s}
+.panel.good .tile{border-color:#ffffff22}.tile:hover{transform:translateY(-3px);border-color:var(--signal)}
+.tile .mk{color:#9a7a38}.panel.good .tile .mk{color:var(--signal)}
+.tile h3{font:600 1rem/1.35 var(--body);letter-spacing:0;margin-bottom:.4rem}.tile p{font-size:.85rem;line-height:1.6;color:var(--muted)}
+.bigline{margin-top:1.5rem;font-size:1rem;color:var(--muted)}.bigline b{font:500 2rem var(--mono);color:#a3482f;margin-right:.5rem}.panel.good .bigline{color:var(--hmuted)}.panel.good .bigline b{color:#5fd38d}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pgrid{display:grid;gap:1.5rem;margin-top:2.5rem}@media(min-width:60rem){.pgrid{grid-template-columns:20rem 1fr;gap:2rem}}
+.plist{display:grid;gap:.75rem;align-content:start}
+.pbtn{display:flex;gap:1rem;align-items:flex-start;text-align:left;cursor:pointer;color:var(--hfg);background:#ffffff08;border:1px solid #ffffff24;border-radius:6px;padding:1.1rem;font:500 1rem/1.4 var(--body);min-height:44px;transition:background .25s,border-color .25s,transform .25s}
+.pbtn .mono{color:var(--signal);padding-top:.15rem}
+.pbtn:hover{background:#ffffff12;border-color:#d4af6a99;transform:translateX(3px)}
+.pbtn[aria-pressed="true"]{background:#d4af6a1a;border-color:var(--signal)}
+.console{background:#050d16;border:1px solid #ffffff24;border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem 1.1rem;border-bottom:1px solid #ffffff1c;color:var(--hmuted);font-size:.65rem}
+.badge{border:1px solid #d4af6a88;color:var(--signal);padding:.2rem .5rem;border-radius:3px}
+.cbody{padding:1.25rem;min-height:23rem}
+.o{animation:up .55s ease both}
+.cq{font:500 .8rem var(--mono);color:var(--hmuted);margin-bottom:1rem}.cq b{color:var(--signal);font-weight:500}
+.csum{font:400 1.35rem/1.3 var(--head);color:#fff;margin-bottom:1.1rem}
+.crow{display:grid;gap:.35rem;padding:.8rem 0;border-top:1px solid #ffffff14;font-size:.92rem}
+@media(min-width:40rem){.crow{grid-template-columns:1.2fr 1fr auto;gap:1rem;align-items:baseline}}
+.crow b{font-weight:500;color:#e8eef6}.crow em{font-style:normal;color:var(--hmuted)}
+.src{font:400 .72rem var(--mono);color:var(--signal);background:#d4af6a14;border:1px solid #d4af6a44;padding:.15rem .45rem;border-radius:3px;white-space:nowrap;justify-self:start}
+.acts2{margin-top:1.1rem;padding:1rem;border-left:3px solid var(--signal);background:#d4af6a14;border-radius:0 4px 4px 0}
+.acts2 .mono{color:var(--signal);margin-bottom:.5rem;display:block}.acts2 li{margin:.35rem 0 0 1rem;font-size:.92rem;color:#f3e9d2;line-height:1.5}.acts2 ul{margin:0;padding:0}
+.load{font:400 .8rem var(--mono);color:var(--hmuted)}.load::after{content:"";animation:dots 1s steps(4) infinite}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.fine{margin-top:1rem;font-size:.8rem;color:var(--hmuted);max-width:44rem}
+.rmsec{border-top:1px solid #ffffff14}
+.rm{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:1rem;position:relative}
+@media(min-width:56rem){.rm{grid-template-columns:repeat(3,1fr);gap:1.25rem}.rm::before{content:"";position:absolute;left:0;right:0;top:1.35rem;height:1px;background:linear-gradient(90deg,var(--signal),#d4af6a22)}}
+.phase{position:relative;padding:3rem 1.4rem 1.4rem;border:1px solid #ffffff24;border-radius:6px;background:#0b1a2a;transition:transform .3s,border-color .3s,box-shadow .3s}
+.phase::before{content:"";position:absolute;left:1.4rem;top:1.05rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--hero);border:2px solid var(--signal)}
+.phase.live::before{background:var(--signal)}
+.phase:hover{transform:translateY(-4px);border-color:var(--signal);box-shadow:0 20px 40px -24px #000}
+.ph{position:absolute;right:1.4rem;top:.95rem;color:var(--signal)}
+.phase h3{font:400 1.45rem/1.2 var(--head);color:#fff;margin-bottom:.7rem}.phase p{font-size:.9rem;line-height:1.6;color:var(--hmuted)}
+.tag{display:inline-block;margin-top:1.1rem;font-size:.65rem;border:1px solid #ffffff30;border-radius:999px;padding:.35rem .7rem;color:var(--hmuted)}.phase.live .tag{border-color:#5fd38d88;color:#a9ecc5}
+
+
+/* portrait */
+.portrait{margin:0 0 2rem}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:88% 28%;border-radius:4px;border:1px solid var(--border);box-shadow:10px 10px 0 #d4af6a33;transition:transform .4s,box-shadow .4s}
+.portrait img:hover{transform:translate(-2px,-2px);box-shadow:14px 14px 0 #d4af6a44}
+.portrait figcaption{margin-top:1.1rem;font-size:.65rem;line-height:1.6;color:var(--muted)}
+@media(min-width:64rem){.portrait img{aspect-ratio:4/5;object-position:90% 25%}}
+
+
+/* about */
+.abgrid{display:grid;gap:2.5rem;margin-top:2.5rem}
+@media(min-width:56rem){.abgrid{grid-template-columns:21rem 1fr;gap:4.5rem;align-items:start}}
+.abgrid .portrait{margin:0}
+.abtext p{max-width:40rem;font-size:1.1rem;line-height:1.8;color:#2c3948;margin-bottom:1.25rem}
+.abtext p.eyebrow{font-size:.75rem;color:var(--muted);line-height:1.4}
+.edug{display:grid;gap:1rem;margin-top:1rem}@media(min-width:40rem){.edug{grid-template-columns:1fr 1fr}}
+.edc{border:1px solid var(--border);background:#fbf9f4;padding:1.25rem 1.4rem;border-radius:4px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.edc:hover{transform:translateY(-3px);border-color:var(--signal);box-shadow:0 18px 36px -24px rgba(8,19,31,.35)}
+.edc strong{display:block;font:450 1.3rem/1.25 var(--head)}
+.edc p{margin:.35rem 0 0;font-size:.875rem;line-height:1.6;color:var(--muted)}
+.edc .m{margin-top:.75rem;font:400 .75rem var(--mono)}
+#record{background:var(--sec)}
+
+/* header refinement */
+header{border-bottom-color:#2f456055;padding-top:1.5rem;padding-bottom:1.5rem}
+.brand small{letter-spacing:.18em;font-size:.6rem}
+.brand b{font-size:1rem;letter-spacing:.005em}
+nav{gap:2.75rem}
+nav a{position:relative;font-size:.8125rem;letter-spacing:.06em;padding:.5rem 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:.15rem;height:1px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+header .btn.out{border-color:#d4af6a99;color:#f3e6c8;padding:0 1.25rem}
+header .btn.out:hover{background:#d4af6a22;border-color:var(--signal)}
+@media(min-width:48rem){header{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem}header .btn.out{justify-self:end}}
+.ft{margin-top:1.25rem;max-width:34rem;color:var(--hmuted);line-height:1.75}
+
+/* premium refinements */
+html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.hero h1{font-weight:350;letter-spacing:-.025em;line-height:1.06;font-variation-settings:"opsz" 144}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--signal)}
+h2{font-weight:380;letter-spacing:-.02em}
+.vision h3{font-weight:380;font-size:1.65rem}
+.card h3{font-weight:450;font-size:1.4rem}
+.facts b{font-weight:400;font-size:1.75rem;color:var(--signal)}
+.hero .lead{font-size:1.125rem;color:#b3c0d0}
+.kick{letter-spacing:.2em}
+.kick i{width:3rem}
+.rs{border-color:var(--signal);color:var(--signal);background:transparent}
+.btn{letter-spacing:.01em;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn.sig{border-radius:999px;padding:0 1.6rem;box-shadow:0 10px 30px -12px rgba(212,175,106,.55)}
+.btn.sig:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(212,175,106,.7)}
+.btn.out{border-radius:999px;border-color:#5b6f86}.btn.out:hover{border-color:var(--signal);color:#fff}
+.vid.on{animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.shade{background:linear-gradient(90deg,rgba(8,19,31,.94) 0%,rgba(8,19,31,.6) 55%,rgba(8,19,31,.28) 100%),linear-gradient(0deg,rgba(8,19,31,.92),transparent 45%)}
+.facts{border-top-color:#d4af6a55}
+.row,.career li{transition:background .3s}
+.career li:hover{background:#ffffff55}
+.card{border-radius:4px;background:#fbf9f4;border-color:#e0dbcc}
+.card:hover{border-color:var(--signal);box-shadow:0 18px 40px -24px rgba(8,19,31,.35)}
+.card .top .ico{color:#9a7a38}
+.row .ico{color:#9a7a38}
+.vision{border-left-color:var(--signal)}
+.eyebrow{display:flex;align-items:center;gap:.9rem}
+.eyebrow::before{content:"";width:2rem;height:1px;background:currentColor;opacity:.6}
+.edu strong{font-family:var(--head);font-weight:450;font-size:1.3rem}
+.mailln{text-decoration-color:var(--signal)}
+footer h2{font-weight:350}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-upright" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 15v-3h12v3M12 9v3"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24"><path d="M6 22V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v18M6 12H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2M18 9h2a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-2M10 7h4M10 11h4M10 15h4M9 22v-3h6v3"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5zM6 12v5c0 1.5 3 3 6 3s6-1.500 6-3v-5M22 10v6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.400 9.500 8 11 4.600-1.500 8-6 8-11V5zM9 12l2 2 4-4"/></symbol>
+  </defs>
+</svg>
+
+<div class="sticky" id="sb"><div class="w sin"><a href="#top" class="sname"><span class="rs">RS</span><b>Rizwan Sanakhan</b></a><nav aria-label="Quick navigation"><a href="#about">About</a><a href="#record">Work</a><a href="#thesis">Problem</a><a href="#product">Solution</a><a href="#roadmap">Roadmap</a></nav><a class="btn sig sm2" href="mailto:rizzsanakhan@gmail.com?subject=Investor%20deck%20request%20%E2%80%94%20AI%20knowledge%20network">Request Investor Deck</a></div></div>
+<main>
+<section class="hero" aria-labelledby="t">
+  <video class="vid" id="vid" src="media/manchanabele-dam.mp4" poster="media/poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Bird’s-eye drone view of Manchanabele Dam" tabindex="-1"></video>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+  <svg class="lines" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#3a5a86" stroke-width="1" aria-hidden="true">
+    <path d="M-50 560C200 480 330 640 560 580S900 440 1250 530"/><path d="M-50 610C200 530 330 690 560 630S900 490 1250 580"/>
+    <path d="M-50 660C200 580 330 740 560 680S900 540 1250 630"/><path d="M-50 710C200 630 330 790 560 730S900 590 1250 680"/>
+  </svg>
+  <div class="hero-in">
+    <header class="w">
+      <a href="#top" class="brand" aria-label="Rizwan Sanakhan, top of page"><span class="rs">RS</span><span><b>Rizwan Sanakhan</b><small>Water · AI · Public systems</small></span></a>
+      <nav aria-label="Main navigation"><a href="#about">About</a><a href="#record">Work</a><a href="#thesis">Problem</a><a href="#product">Solution</a><a href="#roadmap">Roadmap</a></nav>
+      <a class="btn out" href="mailto:rizzsanakhan@gmail.com?subject=Investor%20deck%20request%20%E2%80%94%20AI%20knowledge%20network"><span class="lg">Request </span>Investor Deck <svg class="ico sm"><use href="#i-upright"/></svg></a>
+    </header>
+    <div id="top" class="w hero-body">
+      <div style="max-width:64rem">
+        <p class="kick mono rise"><i></i>Assistant Engineer · Karnataka Water Resources Department</p>
+        <h1 id="t" class="rise d2">Building the AI <em>knowledge layer</em> for public infrastructure.</h1>
+        <p class="lead rise d3">I’ve seen how fragmented files, legacy drawings, and officer transfers erase institutional memory. I’m building the network that helps public teams find what they need and carry operational knowledge forward.</p>
+        <div class="acts rise d3">
+          <a class="btn sig" href="mailto:rizzsanakhan@gmail.com?subject=Investor%20deck%20request%20%E2%80%94%20AI%20knowledge%20network">Request Investor Deck <svg class="ico sm"><use href="#i-right"/></svg></a>
+          <a class="down" href="#about">About me <svg class="ico sm"><use href="#i-down"/></svg></a>
+        </div>
+      </div>
+      <div class="vbar">
+        <p class="mono">Manchanabele Dam · Bird’s-eye view</p>
+        <button type="button" class="btn out" id="vpp" hidden>Pause video</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats bp" aria-label="Credibility metrics"><div class="w sgrid">
+<div class="stat"><b>7+ Years</b><span>Frontline Govt. Engineering</span></div>
+<div class="stat"><b>100,000+ Acres</b><span>Irrigation Infrastructure Managed</span></div>
+<div class="stat"><b>IISc Bengaluru</b><span>M.Tech, Water Resources</span></div>
+<div class="stat"><b><i class="pulse"></i>Active Pilot</b><span>Live Dam Knowledge Ontology</span></div>
+</div></section>
+
+<section id="about" aria-labelledby="ab"><div class="w pad">
+<p class="mono eyebrow">01 / About me</p><h2 id="ab">Hello, I’m Rizwan.</h2>
+<div class="abgrid">
+<figure class="portrait"><img src="media/rizwan.jpg" alt="Rizwan Sanakhan smiling at a viewpoint overlooking a large dam" width="900" height="796" loading="lazy" decoding="async"><figcaption class="mono">Rizwan Sanakhan · Assistant Engineer, Karnataka WRD</figcaption></figure>
+<div class="abtext">
+<p>I’m a civil engineer with an M.Tech in Water Resources and Environmental Engineering from IISc Bengaluru. Since joining Karnataka WRD in 2019, I’ve managed water distribution for about one lakh acres on the Tungabhadra Left Bank Canal, worked in dam operations at Tungabhadra, and contributed to DPR preparation for the Mekedatu Project.</p>
+<p>I now serve as Section Officer at Manchanabele Dam and explore how AI can help engineers retrieve and verify the information they use every day.</p>
+<p class="mono eyebrow" style="margin:2rem 0 0">Academic foundation</p>
+<div class="edug">
+<div class="edc"><strong>M.Tech</strong><p>Water Resources &amp; Environmental Engineering</p><p class="m">IISc Bengaluru · 2025</p></div>
+<div class="edc"><strong>B.E. Civil Engineering</strong><p class="m">BIET Davangere · 2015</p></div>
+</div></div></div></div></section>
+<section id="record" aria-labelledby="rc"><div class="w pad">
+<div class="rec-top"><div><p class="mono eyebrow">02 / The work I do · 2019—Present</p><h2 id="rc">Built alongside the work.</h2></div>
+<p class="r">Seven-plus years across water distribution, dam operations, and public project preparation.</p></div>
+<div style="margin-top:1rem"><ol class="career" aria-label="Professional experience">
+        <li><p class="per">2026—Present</p><div><h3>Manchanabele Dam</h3><span class="role">Section Officer</span><p class="d">Overseeing dam management, safety, and operations.</p></div><p class="mk">Current</p></li>
+        <li><p class="per">2025—2026</p><div><h3>Mekedatu Project</h3><span class="role">DPR preparation</span><p class="d">Contributed to the Detailed Project Report for the project.</p></div><p class="mk">Project</p></li>
+        <li><p class="per">2021—2023</p><div><h3>Tungabhadra Dam</h3><span class="role">Section Officer</span><p class="d">Managed high-stakes dam operations, maintenance, and field administration.</p></div><p class="mk">Operations</p></li>
+        <li><p class="per">2019—2021</p><div><h3>Tungabhadra Left Bank Canal</h3><span class="role">Water distribution</span><p class="d">Managed large-scale water distribution and irrigation across 100,000+ acres.</p></div><p class="mk">100,000+ acres</p></li>
+      </ol></div></div></section>
+
+<section id="thesis" aria-labelledby="th"><div class="w pad">
+<div class="adv-h"><p class="mono eyebrow">03 / The problems I face</p><h2 id="th">Operations move on. Knowledge shouldn’t.</h2><p class="l">Public infrastructure depends on decades of decisions, drawings and field experience. Too much of that context is hard to find, and easy to lose.</p></div>
+<div class="seg" role="tablist" aria-label="Compare before and after"><button type="button" role="tab" id="tb0" aria-selected="true" aria-controls="pn0">Status quo</button><button type="button" role="tab" id="tb1" aria-selected="false" aria-controls="pn1">With the network</button></div>
+<div class="cmp"><div class="panel bad" id="pn0" role="tabpanel" aria-labelledby="tb0"><p class="mono ptitle">Status quo · Institutional amnesia</p><p class="psub">Knowledge is stored, but not connected.</p><ul class="tiles"><li class="tile"><span class="mk mono">01</span><div><h3>Scattered scanned PDFs</h3><p>Records, reports and drawings sit apart from the decisions they explain.</p></div></li><li class="tile"><span class="mk mono">02</span><div><h3>Siloed physical files</h3><p>Context lives in cabinets and in individual memory.</p></div></li><li class="tile"><span class="mk mono">03</span><div><h3>Six-month onboarding lag</h3><p>A successor rebuilds working knowledge from scratch.</p></div></li></ul><p class="bigline"><b>6-month</b> onboarding lag when an officer transfers.</p></div><div class="panel good" id="pn1" role="tabpanel" aria-labelledby="tb1" hidden><p class="mono ptitle">With the network · Institutional intelligence</p><p class="psub">Knowledge is structured, linked and carried forward.</p><ul class="tiles"><li class="tile"><span class="mk mono">01</span><div><h3>Structured .md engineering ontologies</h3><p>Records become linked, readable knowledge with sources attached.</p></div></li><li class="tile"><span class="mk mono">02</span><div><h3>Instant cross-referenced queries</h3><p>Ask in plain language and get the answer with its source and page.</p></div></li><li class="tile"><span class="mk mono">03</span><div><h3>Zero knowledge loss across transfers</h3><p>Context stays with the post, not only with the person.</p></div></li></ul><p class="bigline"><b>Zero</b> knowledge loss across transfers.</p></div></div>
+<div class="vision"><p class="mono" style="color:var(--muted)">The vision</p><h3>An AI knowledge network for the people who keep public infrastructure running.</h3></div>
+</div></section>
+
+<section id="product" class="bp dk" aria-labelledby="pr"><div class="w pad">
+<div class="adv-h"><p class="mono eyebrow gold">04 / The solution</p><h2 id="pr">Ask a question. Get the answer, with its source.</h2><p class="l">This is the solution I’m building. Pick a sample prompt and see the kind of structured, source-tagged output it is designed to give.</p></div>
+<div class="pgrid">
+<div class="plist" role="group" aria-label="Sample prompts">
+<button type="button" class="pbtn" data-k="0" aria-pressed="true"><span class="mono">01</span>Audit Dam Safety &amp; Pending Repairs</button>
+<button type="button" class="pbtn" data-k="1" aria-pressed="false"><span class="mono">02</span>Extract Reduced Levels from Legacy Drawings</button>
+<button type="button" class="pbtn" data-k="2" aria-pressed="false"><span class="mono">03</span>Generate Officer Handover Brief</button>
+</div>
+<div class="console"><div class="chead"><span class="mono"><i class="pulse"></i>WRD Knowledge Network · sample workspace</span><span class="badge mono">Illustrative</span></div><div class="cbody" id="cb" aria-live="polite"></div></div>
+</div>
+<p class="fine">Illustrative mock-up with sample data. It shows the intended behaviour; it is not real Manchanabele records or findings.</p>
+</div></section>
+
+<section id="roadmap" class="bp dk rmsec" aria-labelledby="rm"><div class="w pad">
+<div class="adv-h"><p class="mono eyebrow gold">05 / Path to scale</p><h2 id="rm">From one dam to a department-wide system.</h2></div>
+<ol class="rm">
+<li class="phase live"><span class="mono ph">Phase 1</span><h3>Single Dam / Subdivision Ontology</h3><p>Build and test the knowledge ontology for one dam and its subdivision records.</p><span class="tag mono"><i class="pulse"></i>Live field testing</span></li>
+<li class="phase"><span class="mono ph">Phase 2</span><h3>State-Wide Water Resources &amp; Irrigation Network</h3><p>Extend the network across water resources and irrigation offices.</p><span class="tag mono">Next</span></li>
+<li class="phase"><span class="mono ph">Phase 3</span><h3>Cross-Department GovTech OS</h3><p>PWD, bridges and municipal infrastructure on one knowledge layer.</p><span class="tag mono">Vision</span></li>
+</ol></div></section>
+
+
+
+<section id="advantage" aria-labelledby="ad">
+  <div class="w pad">
+    <div class="adv-h">
+      <p class="mono eyebrow">06 / Why it matters to me</p>
+      <h2 id="ad">Why this problem is personal.</h2>
+      <p class="l">The opportunity is visible from inside the system: operational experience paired with the technical discipline to build for it.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="top"><span>01</span><svg class="ico"><use href="#i-build"/></svg></div><h3>Lived experience</h3><p>A serving Water Resources Department engineer who understands the constraints, language, and operating rhythm of public offices.</p></article>
+      <article class="card"><div class="top"><span>02</span><svg class="ico"><use href="#i-cap"/></svg></div><h3>Technical rigor</h3><p>IISc-trained in water resources and environmental engineering, applying AI to workflows grounded in real infrastructure work.</p></article>
+      <article class="card"><div class="top"><span>03</span><svg class="ico"><use href="#i-shield"/></svg></div><h3>Field-first execution</h3><p>Experience across canal delivery, dam operations, and project planning—before asking the field to adopt a new system.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="grid">
+    <div class="w fin">
+      <div>
+        <p class="mono eyebrow">Let’s talk</p>
+        <h2>Let’s build institutional memory that lasts.</h2><p class="ft">Whether you’re family, a friend, a colleague, or someone who wants to help this idea grow, I’d love to hear from you.</p>
+        <a class="mailln" href="mailto:rizzsanakhan@gmail.com?subject=Hello%20Rizwan%20%E2%80%94%20from%20your%20website">rizzsanakhan@gmail.com <svg class="ico sm"><use href="#i-upright"/></svg></a>
+      </div>
+      <a class="btn sig" href="mailto:rizzsanakhan@gmail.com?subject=Investor%20deck%20request%20%E2%80%94%20AI%20knowledge%20network">Request Investor Deck <svg class="ico sm"><use href="#i-right"/></svg></a>
+    </div>
+    <div class="base"><div class="w"><span>Rizwan Sanakhan · Water Resources Engineer &amp; Builder</span><span>Karnataka · India</span></div></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var v=document.getElementById("vid"),pp=document.getElementById("vpp");
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function lab(){pp.textContent=v.paused?"Play video":"Pause video"}
+  v.addEventListener("loadeddata",function(){v.classList.add("on");pp.hidden=false;if(reduce)v.pause();lab()});
+  v.addEventListener("error",function(){v.classList.remove("on");pp.hidden=true});
+  v.addEventListener("play",lab);v.addEventListener("pause",lab);
+  pp.addEventListener("click",function(){v.paused?v.play():v.pause()});
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce||!("IntersectionObserver" in window))return;
+  document.documentElement.classList.add("js");
+  var els=document.querySelectorAll(".stat, .career li, .edc, .abtext > p, .portrait, .card, .fin > div, .vision, .row, .phase, .console, .pbtn, .seg, .cmp");
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(function(el,i){el.classList.add("rv");el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add("in")})},3500);
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sb=document.getElementById("sb");
+  function sc(){sb.classList.toggle("show",window.scrollY>420)}
+  sc();window.addEventListener("scroll",sc,{passive:true});
+  var tabs=[document.getElementById("tb0"),document.getElementById("tb1")];
+  tabs.forEach(function(t,i){t.addEventListener("click",function(){
+    tabs.forEach(function(x,j){x.setAttribute("aria-selected",j===i);document.getElementById("pn"+j).hidden=j!==i});
+  })});
+  var D=[
+   {q:"Audit Dam Safety &amp; Pending Repairs",s:"3 open items found across 2 sources.",r:[["Toe-drain seepage reading","Monitor","Post-Monsoon Inspection Log"],["Gate hoist lubrication","Overdue","Post-Monsoon Inspection Log"],["Upstream pitching repair","Estimate pending","Repair Proposal File"]],a:["Confirm the toe-drain flow reading before the next review.","Close the gate hoist lubrication item and record the date.","Follow up the pitching repair estimate."]},
+   {q:"Extract Reduced Levels from Legacy Drawings",s:"4 levels extracted from 2 scanned sheets.",r:[["Dam crest","RL 100.00 m","Drawing Sheet #4"],["Full reservoir level","RL 95.50 m","Drawing Sheet #4"],["Spillway crest","RL 94.00 m","Drawing Sheet #7"],["Sill level","RL 82.25 m","Drawing Sheet #7"]],a:["Sheet #7 differs from a note on Sheet #4 by 0.50 m. Verify against the latest approved drawing before use."]},
+   {q:"Generate Officer Handover Brief",s:"Handover brief ready: pending matters, last inspection and key drawings.",r:[["Pending matter","Repair estimate awaiting approval","Repair Proposal File"],["Last inspection","Post-monsoon round logged","Post-Monsoon Inspection Log"],["Key drawings","Levels on Sheets #4 and #7","Drawing Sheet #4"]],a:["Week 1: review open inspection items with the section team.","Week 2: verify drawing levels against the latest approved set.","Week 4: follow up the pending estimate."]}
+  ];
+  var cb=document.getElementById("cb"),btns=document.querySelectorAll(".pbtn"),tok=0;
+  function show(k){
+    var d=D[k],h='<p class="cq o"><b>&gt;</b> '+d.q+'</p><p class="csum o" style="animation-delay:.08s">'+d.s+'</p>';
+    d.r.forEach(function(r,i){h+='<div class="crow o" style="animation-delay:'+(.16+i*.09)+'s"><b>'+r[0]+'</b><em>'+r[1]+'</em><span class="src">['+r[2]+']</span></div>'});
+    h+='<div class="acts2 o" style="animation-delay:'+(.2+d.r.length*.09)+'s"><span class="mono">Action items</span><ul>'+d.a.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div>';
+    cb.innerHTML=h;
+  }
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    var k=+b.dataset.k,my=++tok;
+    btns.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    if(reduce){show(k);return}
+    cb.innerHTML='<p class="load">Reading sources</p>';
+    setTimeout(function(){if(my===tok)show(k)},550);
+  })});
+  show(0);
+})();
+</script>
+
+</body>
+</html>
